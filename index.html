@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>RobotLang Compiler — IDE Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <!-- Ambient Midnight Robotics Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-green"></div>
+  </div>
+
+  <!-- =====================================================
+       1. ANIMATED SPLASH SCREEN
+       ===================================================== -->
+  <section id="splash-screen" class="splash-screen" aria-label="Splash Screen">
+    <div class="splash-content">
+      <!-- Cute Futuristic 3D-Styled Robot Assistant -->
+      <div class="robot-stage" aria-hidden="true">
+        <div class="robot-aura"></div>
+        <div class="robot-float">
+          <svg class="robot-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="splashBody" x1="65" y1="75" x2="175" y2="195" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DDD6FE" />
+                <stop offset="48%" stop-color="#6D6A9E" />
+                <stop offset="100%" stop-color="#1E1B3A" />
+              </linearGradient>
+              <linearGradient id="splashHead" x1="56" y1="44" x2="184" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EDE9FE" />
+                <stop offset="52%" stop-color="#857EC2" />
+                <stop offset="100%" stop-color="#28234D" />
+              </linearGradient>
+              <linearGradient id="splashVisor" x1="72" y1="68" x2="168" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#050814" />
+                <stop offset="55%" stop-color="#0E142B" />
+                <stop offset="100%" stop-color="#04050B" />
+              </linearGradient>
+              <linearGradient id="splashArm" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4B5FD" />
+                <stop offset="100%" stop-color="#312E5E" />
+              </linearGradient>
+              <radialGradient id="eyeNeon" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#A5F3FC" />
+                <stop offset="65%" stop-color="#00F0FF" />
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+              </radialGradient>
+              <filter id="neonFilter" x="-35%" y="-35%" width="170%" height="170%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Antenna -->
+            <g class="robot-antenna">
+              <rect x="117" y="25" width="6" height="22" rx="3" fill="#8B5CF6" />
+              <circle cx="120" cy="21" r="8" fill="#00F0FF" filter="url(#neonFilter)" />
+              <circle cx="118" cy="19" r="2.5" fill="#ECFEFF" />
+            </g>
+
+            <!-- Left & Right Arms -->
+            <g class="robot-arm-left">
+              <rect x="40" y="132" width="22" height="44" rx="11" fill="url(#splashArm)" />
+              <circle cx="51" cy="176" r="8" fill="#171533" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.5" />
+            </g>
+            <g class="robot-arm-right">
+              <rect x="178" y="132" width="22" height="44" rx="11" fill="url(#splashArm)" />
+              <circle cx="189" cy="176" r="8" fill="#171533" stroke="#00F0FF" stroke-opacity="0.55" stroke-width="1.5" />
+            </g>
+
+            <!-- Torso -->
+            <rect x="74" y="128" width="92" height="68" rx="28" fill="url(#splashBody)" />
+            <path d="M88 136C106 132 134 132 152 136" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Chest Core Panel -->
+            <rect x="95" y="146" width="50" height="32" rx="12" fill="#070A17" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1.5" />
+            <circle cx="120" cy="162" r="9.5" fill="#00FF9D" fill-opacity="0.16" />
+            <circle cx="120" cy="162" r="5" fill="#00FF9D" filter="url(#neonFilter)" />
+            <circle cx="118.5" cy="160.5" r="1.8" fill="#ECFDF5" />
+
+            <!-- Hover Base -->
+            <path d="M98 196H142L134 206H106L98 196Z" fill="#191636" />
+            <ellipse cx="120" cy="208" rx="17" ry="3.5" fill="#8B5CF6" fill-opacity="0.7" filter="url(#neonFilter)" />
+
+            <!-- Ear Modules -->
+            <rect x="47" y="76" width="14" height="34" rx="7" fill="#231F47" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" />
+            <rect x="179" y="76" width="14" height="34" rx="7" fill="#231F47" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1.5" />
+
+            <!-- Head -->
+            <rect x="58" y="45" width="124" height="86" rx="34" fill="url(#splashHead)" />
+            <path d="M84 54C104 49 136 49 156 54" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Visor -->
+            <rect x="70" y="61" width="100" height="56" rx="22" fill="url(#splashVisor)" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.8" />
+            <path d="M84 70C98 66 122 66 144 70" stroke="#A78BFA" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Blinking Eyes -->
+            <g class="robot-eyes">
+              <g class="eye-left">
+                <circle cx="99" cy="89" r="14" fill="url(#eyeNeon)" opacity="0.58" />
+                <rect x="91" y="79" width="16" height="20" rx="8" fill="#00F0FF" filter="url(#neonFilter)" />
+                <circle cx="96" cy="84" r="3" fill="#FFFFFF" opacity="0.92" />
+              </g>
+              <g class="eye-right">
+                <circle cx="141" cy="89" r="14" fill="url(#eyeNeon)" opacity="0.58" />
+                <rect x="133" y="79" width="16" height="20" rx="8" fill="#00F0FF" filter="url(#neonFilter)" />
+                <circle cx="138" cy="84" r="3" fill="#FFFFFF" opacity="0.92" />
+              </g>
+            </g>
+
+            <!-- Smile -->
+            <path d="M111 104C115 108 125 108 129 104" stroke="#00FF9D" stroke-width="2.4" stroke-linecap="round" opacity="0.88" />
+          </svg>
+        </div>
+        <div class="robot-shadow"></div>
+      </div>
+
+      <!-- Splash Title & Subtitle -->
+      <div class="splash-text">
+        <h1 class="splash-title">RobotLang Compiler</h1>
+        <p class="splash-subtitle">Domain Specific Language for Robot Simulation</p>
+      </div>
+
+      <!-- Futuristic Circular Loader -->
+      <div class="circular-loader" aria-label="Loading Compiler Workspace">
+        <svg class="circular-svg" viewBox="0 0 88 88" aria-hidden="true">
+          <defs>
+            <linearGradient id="loaderRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A855F7" />
+              <stop offset="55%" stop-color="#00F0FF" />
+              <stop offset="100%" stop-color="#00FF9D" />
+            </linearGradient>
+          </defs>
+          <circle class="circular-track" cx="44" cy="44" r="36" />
+          <circle class="circular-progress" cx="44" cy="44" r="36" stroke="url(#loaderRingGrad)" />
+        </svg>
+        <div class="circular-core">
+          <span id="loader-percent" class="loader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       2. IDE SHELL (HEADER + LEFT SIDEBAR + WORKSPACE)
+       ===================================================== -->
+  <div id="ide-shell" class="ide-shell" aria-label="RobotLang Compiler IDE">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="9" width="26" height="20" rx="8" stroke="url(#ideLogoGrad)" stroke-width="2.2" />
+            <path d="M18 4V9" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="18" cy="4" r="2" fill="#00F0FF" />
+            <circle cx="13.5" cy="18.5" r="2.2" fill="#00F0FF" />
+            <circle cx="22.5" cy="18.5" r="2.2" fill="#00F0FF" />
+            <path d="M14 23.5H22" stroke="#00FF9D" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="ideLogoGrad" x1="5" y1="9" x2="31" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A855F7" />
+                <stop offset="1" stop-color="#00F0FF" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">RobotLang Compiler</h1>
+          <p class="brand-subtitle">Compiler Construction Project</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="telemetry-pill" aria-hidden="true">
+          <span class="pulse-dot"></span>
+          <span>DSL IDE v1.0</span>
+        </div>
+        <div class="robot-avatar" title="RobotLang Assistant">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="8" y="11" width="24" height="19" rx="8" fill="#171430" stroke="#A855F7" stroke-opacity="0.65" stroke-width="1.4" />
+            <path d="M20 6V11" stroke="#00F0FF" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="20" cy="5.5" r="1.8" fill="#00FF9D" />
+            <rect x="11.5" y="15" width="17" height="10" rx="4.5" fill="#060813" />
+            <circle cx="16.5" cy="20" r="2" fill="#00F0FF" />
+            <circle cx="23.5" cy="20" r="2" fill="#00F0FF" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main IDE Body -->
+    <div class="ide-body">
+      <!-- Left Navigation Sidebar -->
+      <aside class="sidebar" aria-label="Compiler Modules Navigation">
+        <div class="sidebar-section-label">Workspace</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item is-active" data-view="dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.75" />
+                <rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.75" />
+                <rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.75" />
+                <rect x="13.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.75" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Dashboard</span>
+            </span>
+          </button>
+
+          <div class="sidebar-section-label">Compiler Pipeline</div>
+
+          <!-- 2. Lexical Analyzer (Active) -->
+          <button
+            type="button"
+            class="nav-item"
+            data-view="lexical"
+            title="Converts RobotLang source code into tokens."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 3.5H13.5L17.5 7.5V11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13 3.5V8H17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10.5 20.5H6C4.89543 20.5 4 19.6046 4 18.5V5.5C4 4.39543 4.89543 3.5 6 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M7.5 10.5H11.5M7.5 13.5H10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <circle cx="16" cy="16" r="3.2" stroke="#00F0FF" stroke-width="1.7" />
+                <path d="M18.4 18.4L20.5 20.5" stroke="#00F0FF" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Lexical Analyzer</span>
+              <span class="nav-desc">Converts source into tokens</span>
+            </span>
+            <span class="nav-badge badge-active">Active</span>
+          </button>
+
+          <!-- 3. Syntax Analyzer (Inactive Placeholder) -->
+          <button
+            type="button"
+            class="nav-item is-inactive"
+            data-placeholder="Syntax Analyzer"
+            title="Validates RobotLang grammar."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="9.5" y="3.5" width="5" height="4" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="3.5" y="16.5" width="4.5" height="4" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="9.75" y="16.5" width="4.5" height="4" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="16" y="16.5" width="4.5" height="4" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M12 7.5V16.5M12 12H5.75V16.5M12 12H18.25V16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Syntax Analyzer</span>
+              <span class="nav-desc">Validates RobotLang grammar</span>
+            </span>
+          </button>
+
+          <!-- 4. Semantic Analyzer (Inactive Placeholder) -->
+          <button
+            type="button"
+            class="nav-item is-inactive"
+            data-placeholder="Semantic Analyzer"
+            title="Checks variables, functions and semantic rules."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.25L18.75 6V11.25C18.75 15.5 15.9 19.25 12 20.75C8.1 19.25 5.25 15.5 5.25 11.25V6L12 3.25Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M9 12.25L11.2 14.4L15.2 9.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Semantic Analyzer</span>
+              <span class="nav-desc">Checks semantic rules</span>
+            </span>
+          </button>
+
+          <!-- 5. Intermediate Code Generator (Inactive Placeholder) -->
+          <button
+            type="button"
+            class="nav-item is-inactive"
+            data-placeholder="Intermediate Code Generator"
+            title="Generates intermediate representation."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="4" width="6" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="14.5" y="9.75" width="6" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="3.5" y="15.5" width="6" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.7" />
+                <path d="M9.5 6.25H15C16.38 6.25 17.5 7.37 17.5 8.75V9.75M17.5 14.25V15.25C17.5 16.63 16.38 17.75 15 17.75H9.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Intermediate Code Generator</span>
+              <span class="nav-desc">Generates IR representation</span>
+            </span>
+          </button>
+
+          <!-- 6. Code Optimization (Inactive Placeholder) -->
+          <button
+            type="button"
+            class="nav-item is-inactive"
+            data-placeholder="Code Optimization"
+            title="Optimizes generated code."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M13 3.5L5.75 13H11.5L10.5 20.5L18.25 10.5H12.5L13 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Code Optimization</span>
+              <span class="nav-desc">Optimizes generated code</span>
+            </span>
+          </button>
+
+          <!-- 7. Target Code Generator (Inactive Placeholder) -->
+          <button
+            type="button"
+            class="nav-item is-inactive"
+            data-placeholder="Target Code Generator"
+            title="Produces final executable instructions."
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="6.5" y="6.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7" />
+                <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.7" />
+                <path d="M9.5 3.5V6.5M14.5 3.5V6.5M9.5 17.5V20.5M14.5 17.5V20.5M3.5 9.5H6.5M3.5 14.5H6.5M17.5 9.5H20.5M17.5 14.5H20.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Target Code Generator</span>
+              <span class="nav-desc">Executable instructions</span>
+            </span>
+          </button>
+
+          <div class="sidebar-section-label">Diagnostics &amp; Tables</div>
+
+          <!-- 8. Error Handling -->
+          <button
+            type="button"
+            class="nav-item"
+            data-lexical-tab="errors"
+            title="Lexical Error Diagnostics"
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L20.5 19H3.5L12 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M12 10V13.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="16.4" r="0.9" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Error Handling</span>
+            </span>
+            <span class="nav-badge badge-active">Active</span>
+          </button>
+
+          <!-- 9. Symbol Table -->
+          <button
+            type="button"
+            class="nav-item"
+            data-lexical-tab="symbols"
+            title="Dynamic Symbol Table"
+          >
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <ellipse cx="12" cy="6.5" rx="7.5" ry="2.75" stroke="currentColor" stroke-width="1.7" />
+                <path d="M4.5 6.5V12C4.5 13.52 7.86 14.75 12 14.75C16.14 14.75 19.5 13.52 19.5 12V6.5" stroke="currentColor" stroke-width="1.7" />
+                <path d="M4.5 12V17.5C4.5 19.02 7.86 20.25 12 20.25C16.14 20.25 19.5 19.02 19.5 17.5V12" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </span>
+            <span class="nav-text">
+              <span class="nav-title">Symbol Table</span>
+            </span>
+            <span class="nav-badge badge-active">Active</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-semester">BSCS 7th Semester</span>
+        </div>
+      </aside>
+
+      <!-- Central Compiler Workspace -->
+      <main class="workspace">
+        <!-- VIEW 1: DASHBOARD HOME SCREEN -->
+        <section id="view-dashboard" class="workspace-view is-active" aria-label="Dashboard Home">
+          <div class="view-header">
+            <div>
+              <span class="eyebrow">Robotics Compiler Architecture</span>
+              <h2 class="view-title">Compiler Pipeline Dashboard</h2>
+              <p class="view-subtitle">
+                Select an active phase to analyze RobotLang source code and inspect compiler outputs.
+              </p>
+            </div>
+            <div class="pipeline-strip" aria-label="Compiler Pipeline Flow">
+              <span class="pipe-node is-lit">Source</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node is-lit">Lexical</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">Syntax</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">Semantic</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">IR</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">Optimize</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">Target</span>
+              <span class="pipe-arrow">→</span>
+              <span class="pipe-node">Simulator</span>
+            </div>
+          </div>
+
+          <div class="phase-grid">
+            <!-- Card 1: Lexical Analyzer (Active) -->
+            <article class="phase-card is-active-module" id="card-lexical" tabindex="0" role="button">
+              <div class="card-top">
+                <div class="phase-icon icon-active" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M7 4.5H15.5L20 9V13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M15 4.5V9.5H20" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M12.5 23.5H7C5.89543 23.5 5 22.6046 5 21.5V6.5C5 5.39543 5.89543 4.5 7 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    <path d="M9 12.5H14M9 16H12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    <circle cx="18.5" cy="18.5" r="3.75" stroke="#00F0FF" stroke-width="1.75" />
+                    <path d="M21.25 21.25L23.5 23.5" stroke="#00F0FF" stroke-width="1.75" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-active">
+                  <span class="status-dot"></span>
+                  Active
+                </span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Lexical Analyzer</h3>
+                <p class="phase-desc">Convert RobotLang source code into tokens</p>
+              </div>
+              <div class="card-action-hint">Open Workspace →</div>
+            </article>
+
+            <!-- Card 2: Syntax Analyzer -->
+            <article class="phase-card is-coming-soon" aria-disabled="true">
+              <div class="card-top">
+                <div class="phase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="11" y="4" width="6" height="4.5" rx="1.5" stroke="#A855F7" stroke-width="1.75" />
+                    <rect x="4" y="19.5" width="5.5" height="4.5" rx="1.5" stroke="currentColor" stroke-width="1.75" />
+                    <rect x="11.25" y="19.5" width="5.5" height="4.5" rx="1.5" stroke="currentColor" stroke-width="1.75" />
+                    <rect x="18.5" y="19.5" width="5.5" height="4.5" rx="1.5" stroke="currentColor" stroke-width="1.75" />
+                    <path d="M14 8.5V19.5M14 14H6.75V19.5M14 14H21.25V19.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-soon">Coming Soon</span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Syntax Analyzer</h3>
+                <p class="phase-desc">Validates RobotLang grammar.</p>
+              </div>
+            </article>
+
+            <!-- Card 3: Semantic Analyzer -->
+            <article class="phase-card is-coming-soon" aria-disabled="true">
+              <div class="card-top">
+                <div class="phase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M14 3.75L21.75 7V13.25C21.75 18.2 18.45 22.55 14 24.25C9.55 22.55 6.25 18.2 6.25 13.25V7L14 3.75Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                    <path d="M10.5 14.25L13 16.75L17.75 11.5" stroke="#A855F7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-soon">Coming Soon</span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Semantic Analyzer</h3>
+                <p class="phase-desc">Checks variables, functions and semantic rules.</p>
+              </div>
+            </article>
+
+            <!-- Card 4: Intermediate Code Generator -->
+            <article class="phase-card is-coming-soon" aria-disabled="true">
+              <div class="card-top">
+                <div class="phase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="4" y="4.5" width="7" height="5" rx="1.5" stroke="#A855F7" stroke-width="1.75" />
+                    <rect x="17" y="11.5" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.75" />
+                    <rect x="4" y="18.5" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.75" />
+                    <path d="M11 7H17.5C19.1569 7 20.5 8.34315 20.5 10V11.5M20.5 16.5V18C20.5 19.6569 19.1569 21 17.5 21H11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-soon">Coming Soon</span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Intermediate Code Generator</h3>
+                <p class="phase-desc">Generates intermediate representation.</p>
+              </div>
+            </article>
+
+            <!-- Card 5: Code Optimization -->
+            <article class="phase-card is-coming-soon" aria-disabled="true">
+              <div class="card-top">
+                <div class="phase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <path d="M15.25 4L6.75 15.25H13.5L12.25 24L21.25 12.25H14.5L15.25 4Z" stroke="#A855F7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-soon">Coming Soon</span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Code Optimization</h3>
+                <p class="phase-desc">Optimizes generated code.</p>
+              </div>
+            </article>
+
+            <!-- Card 6: Target Code Generator -->
+            <article class="phase-card is-coming-soon" aria-disabled="true">
+              <div class="card-top">
+                <div class="phase-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" fill="none">
+                    <rect x="7.5" y="7.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.75" />
+                    <rect x="11" y="11" width="6" height="6" rx="1.25" stroke="#A855F7" stroke-width="1.75" />
+                    <path d="M11 4V7.5M17 4V7.5M11 20.5V24M17 20.5V24M4 11H7.5M4 17H7.5M20.5 11H24M20.5 17H24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="status-badge status-soon">Coming Soon</span>
+              </div>
+              <div class="card-content">
+                <h3 class="phase-title">Target Code Generator</h3>
+                <p class="phase-desc">Produces final executable instructions.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LEXICAL ANALYZER IDE WORKSPACE -->
+        <section id="view-lexical" class="workspace-view" aria-label="Lexical Analyzer Workspace">
+          <div class="lexical-topbar">
+            <div class="lexical-heading-group">
+              <span class="eyebrow">Phase 01 · Scanner</span>
+              <h2 class="view-title">Lexical Analyzer</h2>
+            </div>
+
+            <div class="sample-selector-wrap">
+              <label for="sample-select" class="sr-only">Select RobotLang Sample Program</label>
+              <select id="sample-select" class="sample-select">
+                <option value="" disabled>Select RobotLang Sample Program</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Lexical Analyzer Tabs (In-Workspace, No Page Reload) -->
+          <div class="lexical-tabs" role="tablist" aria-label="Lexical Analyzer Modules">
+            <button type="button" class="lex-tab is-active" role="tab" aria-selected="true" data-tab="source">
+              <span>Source Code</span>
+            </button>
+            <button type="button" class="lex-tab" role="tab" aria-selected="false" data-tab="tokens">
+              <span>Generated Tokens</span>
+              <span class="tab-count" id="tab-count-tokens">0</span>
+            </button>
+            <button type="button" class="lex-tab" role="tab" aria-selected="false" data-tab="errors">
+              <span>Lexical Errors</span>
+              <span class="tab-count tab-count-err" id="tab-count-errors">0</span>
+            </button>
+            <button type="button" class="lex-tab" role="tab" aria-selected="false" data-tab="symbols">
+              <span>Symbol Table</span>
+              <span class="tab-count" id="tab-count-symbols">0</span>
+            </button>
+            <button type="button" class="lex-tab" role="tab" aria-selected="false" data-tab="line-dfa">
+              <span>Line DFA</span>
+            </button>
+            <button type="button" class="lex-tab" role="tab" aria-selected="false" data-tab="complete-dfa">
+              <span>Complete DFA</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Compiler Statistics Card -->
+          <section class="stats-card" aria-label="Lexical Analysis Statistics">
+            <div class="stat-metric">
+              <span class="metric-label">Total Lines</span>
+              <strong class="metric-val" id="stat-lines">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Total Tokens</span>
+              <strong class="metric-val" id="stat-tokens">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Keywords</span>
+              <strong class="metric-val" id="stat-keywords">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Identifiers</span>
+              <strong class="metric-val" id="stat-identifiers">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Numbers</span>
+              <strong class="metric-val" id="stat-numbers">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Operators</span>
+              <strong class="metric-val" id="stat-operators">0</strong>
+            </div>
+            <div class="stat-metric">
+              <span class="metric-label">Delimiters</span>
+              <strong class="metric-val" id="stat-delimiters">0</strong>
+            </div>
+            <div class="stat-metric metric-err">
+              <span class="metric-label">Errors</span>
+              <strong class="metric-val" id="stat-errors">0</strong>
+            </div>
+            <div class="stat-metric metric-time">
+              <span class="metric-label">Execution Time</span>
+              <strong class="metric-val" id="stat-time">0.00 ms</strong>
+            </div>
+          </section>
+
+          <!-- TAB 1: SOURCE CODE + SPLIT TOKENS & ERRORS -->
+          <div id="tab-source" class="lex-tab-panel is-active" role="tabpanel">
+            <!-- Split IDE Workspace: Left Editor + Right Slide-In Tokens -->
+            <div id="lexical-split" class="lexical-split">
+              <!-- LEFT PANEL: RobotLang Source Editor -->
+              <div class="ide-panel editor-panel">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span class="panel-dot dot-violet"></span>
+                    <span class="panel-dot dot-cyan"></span>
+                    <span class="panel-dot dot-green"></span>
+                    <span class="panel-label">main.robotlang</span>
+                  </div>
+                  <span class="editor-meta" id="line-count-label">17 lines</span>
+                </div>
+
+                <div class="code-editor-wrap">
+                  <div id="line-numbers" class="line-numbers" aria-hidden="true"></div>
+                  <div class="code-area-stack">
+                    <pre id="syntax-highlight" class="syntax-highlight" aria-hidden="true"><code id="highlight-code"></code></pre>
+                    <textarea
+                      id="source-editor"
+                      class="source-editor"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      aria-label="RobotLang Source Code Editor"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="editor-footer">
+                  <span class="editor-hint">RobotLang DSL · Real-time Lexical Scanner</span>
+                  <div class="editor-actions">
+                    <button type="button" id="btn-generate-tokens" class="btn-generate">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M6 4.5L15.5 10L6 15.5V4.5Z" fill="currentColor" />
+                      </svg>
+                      <span>Generate Tokens</span>
+                    </button>
+                    <button type="button" id="btn-generate-dfa" class="btn-dfa">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <circle cx="5" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                        <circle cx="15" cy="5.5" r="2.2" stroke="currentColor" stroke-width="1.6" />
+                        <circle cx="15" cy="14.5" r="2.2" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M7.3 9L12.8 6.3M7.3 11L12.8 13.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      </svg>
+                      <span>Generate DFA</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT PANEL: Generated Tokens + Inline Error Summary (Slides In) -->
+              <div id="tokens-panel" class="ide-panel tokens-panel" aria-live="polite">
+                <div class="panel-header">
+                  <div class="panel-title-group">
+                    <span class="panel-label">Generated Tokens</span>
+                  </div>
+                  <div class="token-stats">
+                    <span class="stat-chip">
+                      Total Tokens Generated: <strong id="stat-total-tokens">0</strong>
+                    </span>
+                    <span class="stat-chip stat-errors">
+                      Lexical Errors: <strong id="stat-lexical-errors">0</strong>
+                    </span>
+                  </div>
+                </div>
+
+                <div id="lexer-status-banner" class="status-banner is-success">
+                  <span class="banner-icon" aria-hidden="true">●</span>
+                  <span id="lexer-status-text">Ready to scan source code.</span>
+                </div>
+
+                <div class="token-table-scroll">
+                  <table class="token-table">
+                    <thead>
+                      <tr>
+                        <th>No.</th>
+                        <th>Lexeme</th>
+                        <th>Token Type</th>
+                      </tr>
+                    </thead>
+                    <tbody id="token-table-body"></tbody>
+                  </table>
+                </div>
+
+                <!-- Lexical Errors Automatically Shown Below Generated Tokens -->
+                <div class="inline-errors-section" id="inline-errors-section">
+                  <div class="inline-errors-header">
+                    <span class="panel-label">Lexical Error Diagnostics</span>
+                    <button type="button" class="link-mini-btn" id="btn-view-all-errors">Open Errors Tab →</button>
+                  </div>
+                  <div id="inline-errors-body" class="inline-errors-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: GENERATED TOKENS (FULL VIEW) -->
+          <div id="tab-tokens" class="lex-tab-panel" role="tabpanel">
+            <div class="ide-panel full-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-label">Generated Tokens Stream</span>
+                </div>
+                <div class="panel-header-actions">
+                  <button type="button" class="mini-export-btn" id="btn-export-tokens-tab">Export Tokens (CSV)</button>
+                </div>
+              </div>
+              <div class="token-table-scroll full-scroll">
+                <table class="token-table">
+                  <thead>
+                    <tr>
+                      <th>No.</th>
+                      <th>Lexeme</th>
+                      <th>Token Type</th>
+                      <th>Line</th>
+                      <th>Column</th>
+                    </tr>
+                  </thead>
+                  <tbody id="full-token-table-body"></tbody>
+                </table>
+              </div>
+              <div class="inline-errors-section">
+                <div class="inline-errors-header">
+                  <span class="panel-label">Detected Lexical Errors</span>
+                </div>
+                <div id="tokens-tab-errors-body" class="inline-errors-body"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: LEXICAL ERRORS -->
+          <div id="tab-errors" class="lex-tab-panel" role="tabpanel">
+            <div class="ide-panel full-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-label">Error Handling &amp; Lexical Diagnostics</span>
+                </div>
+                <div class="panel-header-actions">
+                  <button type="button" class="mini-export-btn" id="btn-export-errors-tab">Export Error Report (PDF)</button>
+                </div>
+              </div>
+              <div id="errors-tab-content" class="errors-tab-content"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SYMBOL TABLE -->
+          <div id="tab-symbols" class="lex-tab-panel" role="tabpanel">
+            <div class="ide-panel full-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="panel-label">Dynamic Symbol Table (Unique Identifiers)</span>
+                </div>
+                <div class="panel-header-actions">
+                  <button type="button" class="mini-export-btn" id="btn-export-symbols-tab">Export Symbol Table (CSV)</button>
+                </div>
+              </div>
+              <div class="token-table-scroll full-scroll">
+                <table class="token-table">
+                  <thead>
+                    <tr>
+                      <th>Identifier</th>
+                      <th>Category</th>
+                      <th>Data Type</th>
+                      <th>Current Value</th>
+                      <th>Scope</th>
+                      <th>Memory Address (Virtual)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="symbol-table-body"></tbody>
+                </table>
+                <div id="symbol-empty-state" class="empty-panel-state">
+                  Run <strong>Generate Tokens</strong> or <strong>Generate DFA</strong> to populate the dynamic Symbol Table.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: LINE-BY-LINE DFA -->
+          <div id="tab-line-dfa" class="lex-tab-panel" role="tabpanel">
+            <div class="ide-panel full-panel dfa-panel">
+              <div class="panel-header dfa-toolbar">
+                <div class="dfa-controls-left">
+                  <button type="button" class="dfa-nav-btn" id="btn-prev-line">← Previous Line</button>
+                  <select id="line-dfa-select" class="sample-select compact-select" aria-label="Select Line Number"></select>
+                  <button type="button" class="dfa-nav-btn" id="btn-next-line">Next Line →</button>
+                </div>
+                <div class="dfa-controls-right">
+                  <button type="button" class="dfa-nav-btn" id="btn-line-dfa-fit">Fit to Screen</button>
+                  <button type="button" class="mini-export-btn" id="btn-export-line-dfa-png">PNG</button>
+                  <button type="button" class="mini-export-btn" id="btn-export-line-dfa-svg">SVG</button>
+                </div>
+              </div>
+              <div class="dfa-line-preview">
+                <span class="preview-badge" id="line-dfa-badge">Line 1</span>
+                <code id="line-dfa-source-preview" class="preview-code">START</code>
+              </div>
+              <div id="line-dfa-canvas" class="dfa-canvas" aria-label="Line-by-Line DFA Visualization"></div>
+              <div class="dfa-legend">
+                <span><i class="legend-dot dot-init"></i> Initial State</span>
+                <span><i class="legend-dot dot-state"></i> Transition State</span>
+                <span><i class="legend-dot dot-accept"></i> Accept State (Double Circle)</span>
+                <span><i class="legend-dot dot-err"></i> Lexical Error State</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 6: COMPLETE PROGRAM DFA -->
+          <div id="tab-complete-dfa" class="lex-tab-panel" role="tabpanel">
+            <div class="ide-panel full-panel dfa-panel">
+              <div class="panel-header dfa-toolbar">
+                <div class="panel-title-group">
+                  <span class="panel-label">Complete Program Lexical Flow DFA</span>
+                </div>
+                <div class="dfa-controls-right">
+                  <button type="button" class="dfa-nav-btn" id="btn-dfa-zoom-in">Zoom +</button>
+                  <button type="button" class="dfa-nav-btn" id="btn-dfa-zoom-out">Zoom −</button>
+                  <button type="button" class="dfa-nav-btn" id="btn-dfa-fit">Fit to Screen</button>
+                  <button type="button" class="mini-export-btn" id="btn-export-complete-dfa-png">PNG</button>
+                  <button type="button" class="mini-export-btn" id="btn-export-complete-dfa-svg">SVG</button>
+                </div>
+              </div>
+              <div id="complete-dfa-canvas" class="dfa-canvas dfa-canvas-tall" aria-label="Complete Program DFA Visualization"></div>
+              <div class="dfa-legend">
+                <span><i class="legend-dot dot-init"></i> Initial State (q0)</span>
+                <span><i class="legend-dot dot-state"></i> Intermediate State</span>
+                <span><i class="legend-dot dot-accept"></i> Accept State (Double Circle)</span>
+                <span><i class="legend-dot dot-err"></i> Error State</span>
+                <span class="legend-tip">Drag to Pan · Scroll to Zoom</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM WORKSPACE BAR: Error Handling, Symbol Table & Exports -->
+          <div class="workspace-bottom-bar">
+            <div class="bottom-actions">
+              <button
+                type="button"
+                class="glass-action-btn"
+                id="btn-error-handling"
+                data-lexical-tab="errors"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 4L20.5 19H3.5L12 4Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                  <path d="M12 10V13.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="12" cy="16.4" r="0.9" fill="currentColor" />
+                </svg>
+                <span>Error Handling</span>
+                <span class="btn-tag tag-live" id="bottom-error-tag">0 Errors</span>
+              </button>
+
+              <button
+                type="button"
+                class="glass-action-btn"
+                id="btn-symbol-table"
+                data-lexical-tab="symbols"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="6.5" rx="7.5" ry="2.75" stroke="currentColor" stroke-width="1.75" />
+                  <path d="M4.5 6.5V12C4.5 13.52 7.86 14.75 12 14.75C16.14 14.75 19.5 13.52 19.5 12V6.5" stroke="currentColor" stroke-width="1.75" />
+                  <path d="M4.5 12V17.5C4.5 19.02 7.86 20.25 12 20.25C16.14 20.25 19.5 19.02 19.5 17.5V12" stroke="currentColor" stroke-width="1.75" />
+                </svg>
+                <span>Symbol Table</span>
+                <span class="btn-tag tag-live" id="bottom-symbol-tag">0 Entries</span>
+              </button>
+            </div>
+
+            <div class="export-actions" aria-label="Export Options">
+              <button type="button" class="mini-export-btn" id="btn-export-tokens">Export Tokens (CSV)</button>
+              <button type="button" class="mini-export-btn" id="btn-export-symbols">Export Symbol Table (CSV)</button>
+              <button type="button" class="mini-export-btn" id="btn-export-dfa-png">Export DFA (PNG)</button>
+              <button type="button" class="mini-export-btn" id="btn-export-dfa-svg">Export DFA (SVG)</button>
+              <button type="button" class="mini-export-btn" id="btn-export-error-pdf">Export Error Report (PDF)</button>
+            </div>
+          </div>
+          <div id="placeholder-notice" class="placeholder-notice" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js" async></script>
+  <script src="lexer.js?v=3"></script>
+  <script src="dfa.js?v=3"></script>
+  <script src="exporter.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
